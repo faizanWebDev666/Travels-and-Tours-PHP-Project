@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Remove double slashes
+RewriteCond %{REQUEST_URI} ^(.*)//+(.*)$
+RewriteRule . %1/%2 [R=301,L]
+
+# Email verification clean URL
+RewriteRule ^verify/([a-f0-9]{64})$ frontend/Pages/verify.php?token=$1 [L,QSA]
